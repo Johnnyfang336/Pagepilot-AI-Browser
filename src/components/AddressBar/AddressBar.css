@@ -1,0 +1,96 @@
+.address-bar {
+  padding: 8px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #ffffff;
+  -webkit-app-region: drag;
+}
+
+.address-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.address-input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.address-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 16px;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.2s ease;
+}
+
+.address-input {
+  flex: 1;
+  width: 100%;
+  height: 40px;
+  padding: 0 16px 0 48px;
+  border: 2px solid transparent;
+  border-radius: 24px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+  background: #f1f3f4;
+  color: #202124;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.address-input::placeholder {
+  color: #80868b;
+}
+
+.address-input:hover {
+  background: #e8eaed;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.address-input:focus {
+  background: #ffffff;
+  border-color: #4285f4;
+  box-shadow: 0 2px 5px rgba(66, 133, 244, 0.2);
+  padding-left: 48px;
+}
+
+.address-input:focus ~ .address-icon {
+  opacity: 0.4;
+}
+
+.address-go {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: #4285f4;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(66, 133, 244, 0.3);
+  font-weight: 300;
+  flex-shrink: 0;
+}
+
+.address-go:hover {
+  background: #3367d6;
+  box-shadow: 0 2px 4px rgba(66, 133, 244, 0.4);
+  transform: translateY(-1px);
+}
+
+.address-go:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(66, 133, 244, 0.3);
+}
+

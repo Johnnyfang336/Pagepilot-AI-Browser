@@ -1,0 +1,87 @@
+{
+  "name": "pagepilot-browser",
+  "version": "1.0.0",
+  "description": "PagePilot - AI-powered browser",
+  "main": "out/main/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:browser-utils && npm run generate:browser-scripts && electron-vite dev",
+    "build": "npm run build:browser-utils && npm run generate:browser-scripts && electron-vite build",
+    "build:browser-utils": "tsc -p tsconfig.browser-utils.json",
+    "generate:browser-scripts": "node scripts/generate-browser-scripts.js",
+    "preview": "electron-vite preview",
+    "package": "electron-builder --win nsis --x64",
+    "package:skip-sign": "set CSC_IDENTITY_AUTO_DISCOVERY=false && electron-builder --win nsis --x64"
+  },
+  "keywords": [
+    "browser",
+    "electron",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.17",
+    "@tailwindcss/vite": "^4.1.17",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.22",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "electron-vite": "^2.0.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.17",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "@types/ws": "^8.5.10"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0",
+    "playwright-core": "^1.40.0",
+    "ws": "^8.18.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "build": {
+    "appId": "com.pagepilot.browser",
+    "productName": "PagePilot",
+    "icon": "assets/icon.ico",
+    "directories": {
+      "output": "release_pkg"
+    },
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "files": [
+      "out/**/*",
+      "package.json",
+      "assets/icon.ico",
+      "assets/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "ai_py/dist/ai_server.exe",
+        "to": "ai_server.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PagePilot"
+    }
+  }
+}
